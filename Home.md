@@ -129,5 +129,12 @@ Once processed, the current files are generated and can be used as input for SCA
 ips_npc.bam  ips_npc.bam.bai  ips_npc.barcodes.txt  ips_npc.clusters.txt  ips_npc.counts.txt  processedObj.RDS
 ```
 
+## B. APA dynamic analysis using SCALPEL
+
+All the information about SCALPEL installation and execution can be find on SCALPEL GitHub.
+
+Following SCALPEL execution, the current folder **_results/final_results_** is generated
+
+
 
 
