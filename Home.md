@@ -27,6 +27,18 @@ bamfiles.in = c(
     "iPSC3" = "/home/fake/FAKE/PROJECTS/NEURODIFF/datas/raw_datas/iPSC3_proc.bam",
     "NPC3" = "/home/fake/FAKE/PROJECTS/NEURODIFF/datas/raw_datas/NPC3_proc.bam"
 )
+
+#reading...
+myObjs = lapply(1:length(DGE.paths), function(x){
+    path = DGE.paths[x]
+    print(path)
+    return(CreateSeuratObject(counts = read.table(path, header = T, sep="\t", row.names = 1), project = names(DGE.paths)[x],
+           min.cells=3, min.features=1))
+})
+#merging...
+myObj = merge(myObjs[[1]], myObjs[[2]])
+
+
 ```
 
 ### 2. Quality filtering
@@ -134,6 +146,7 @@ ips_npc.bam  ips_npc.bam.bai  ips_npc.barcodes.txt  ips_npc.clusters.txt  ips_np
 All the information about SCALPEL installation and execution can be find on SCALPEL GitHub.
 
 Following SCALPEL execution, the current folder **_results/final_results_** is generated
+
 
 
 
