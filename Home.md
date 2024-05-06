@@ -5,7 +5,11 @@
 
 ### 1. File importation
 ```
+Author: Franz AKE
+Barcelona, P-CRMC lab
+
 #imports Libs
+#------------
 library(data.table)
 library(dplyr)
 library(Seurat)
@@ -17,7 +21,6 @@ samtools.exec = "samtools"
 
 #import files
 #------------
-
 #paths
 DGE.paths = c(
     "iPSC3" = "/home/fake/FAKE/PROJECTS/NEURODIFF/datas/processed_datas/iPSC3.counts.txt",
@@ -28,23 +31,30 @@ bamfiles.in = c(
     "NPC3" = "/home/fake/FAKE/PROJECTS/NEURODIFF/datas/raw_datas/NPC3_proc.bam"
 )
 
-#reading...
+#reading
+#-------
 myObjs = lapply(1:length(DGE.paths), function(x){
     path = DGE.paths[x]
-    print(path)
-    return(CreateSeuratObject(counts = read.table(path, header = T, sep="\t", row.names = 1), project = names(DGE.paths)[x],
-           min.cells=3, min.features=1))
+    
+    #read counts (a)
+   	#>>>>>>>>>>>
+	counts = read.table(path, header = T, sep="\t", row.names = 1)
+	
+    #Create Seurat object (b) ~ minimum gene UMI = 4
+	#>>>>>>>>>>>>>>>>>>>>>
+    return(CreateSeuratObject(counts = read.table(path, header = T, sep="\t", row.names = 1), 
+    project = names(DGE.paths)[x], min.cells=4, min.features=3))
+
 })
-#merging...
+
+#merging
+#-------
 myObj = merge(myObjs[[1]], myObjs[[2]])
-
-
 ```
 
 ### 2. Quality filtering
 
 ```
-
 #Quality control
 #---------------
 print("quality control...")
@@ -56,10 +66,12 @@ myObj.1 = subset(myObj, nCount_RNA < 20000 & nCount_RNA > 300 & nFeature_RNA > 3
 
 ```
 
+***Figure1:** Quality filtering of samples*
+![Quality filtering](https://data.cyverse.org/dav-anon/iplant/home/franzx5/scRNAseq_neuronal_differentiation/docs/Figure1.png)
+
 ### 3. Dimensionality Reduction
 
 ```
-
 #Dimensionality Reduction
 #------------------------
 print("Dimensionality red...")
@@ -71,8 +83,10 @@ ElbowPlot(myObj.1, ndims = 50)
 nb.pcs = 9
 myObj.1 = RunUMAP(myObj.1, dims = 1:nb.pcs, verbose = F)
 DimPlot(myObj.1, cols = RColorBrewer::brewer.pal(name = "Set1", n=2), pt.size = 0.7)
-
 ```
+***Figure2:** UMAP plot of neuronal samples*
+![UMAP plot of neuronal samples](https://data.cyverse.org/dav-anon/iplant/home/franzx5/scRNAseq_neuronal_differentiation/docs/Figure2.png)
+
 
 ### 4. Samples preprocessing
 
@@ -146,8 +160,3 @@ ips_npc.bam  ips_npc.bam.bai  ips_npc.barcodes.txt  ips_npc.clusters.txt  ips_np
 All the information about SCALPEL installation and execution can be find on SCALPEL GitHub.
 
 Following SCALPEL execution, the current folder **_results/final_results_** is generated
-
-
-
-
-
